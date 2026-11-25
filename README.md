@@ -1,0 +1,2 @@
+Kad paleisti ijunk xampp, paleisk MySQL ir apache, ant localhost phpmyadmin importuok DB schema, o i schema seed. 
+Tada atsidaryk sita folderi per VS code, ir konsolej ivesk ```& '(kelias kur xampp'e yra tavo php.exe, default turetu but C:\xampp\php\php.exe)' -S localhost:8000 -t public```

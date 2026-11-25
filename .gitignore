@@ -1,0 +1,12 @@
+/config/database.local.php
+/.env
+/.idea/
+/.vscode/
+.DS_Store
+Thumbs.db
+*.log
+# Visual Studio
+.vs/
+*.vsidx
+*.suo
+*.user
