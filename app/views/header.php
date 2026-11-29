@@ -16,6 +16,7 @@
             <a href="index.php"<?= $activePage === 'home' ? ' aria-current="page"' : '' ?>>Pradžia</a>
             <a href="tutors.php"<?= $activePage === 'tutors' ? ' aria-current="page"' : '' ?>>Korepetitoriai</a>
             <a href="about.php"<?= $activePage === 'about' ? ' aria-current="page"' : '' ?>>Apie projektą</a>
+            <a href="register.php"<?= $activePage === 'register' ? ' aria-current="page"' : '' ?>>Registracija</a>
         </nav>
     </div>
 </header>
