@@ -32,3 +32,32 @@ function verifyCsrf($token): bool
     return is_string($token)
         && hash_equals(csrfToken(), $token);
 }
+function currentUser(): ?array
+{
+    startSession();
+
+    return $_SESSION['user'] ?? null;
+}
+
+function isLoggedIn(): bool
+{
+    return currentUser() !== null;
+}
+
+function requireLogin(): void
+{
+    if (!isLoggedIn()) {
+        header('Location: /login.php');
+        exit;
+    }
+}
+
+function requireRole(string $role): void
+{
+    requireLogin();
+
+    if (currentUser()['role'] !== $role) {
+        http_response_code(403);
+        exit('Neturite teisės pasiekti šio puslapio.');
+    }
+}
