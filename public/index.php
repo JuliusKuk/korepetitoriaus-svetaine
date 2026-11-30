@@ -1,7 +1,19 @@
 <?php
 require_once __DIR__ . '/../app/helpers.php';
+require_once __DIR__ . '/../app/database.php';
+require_once __DIR__ . '/../app/tutors.php';
 $pageTitle = 'Pradžia';
 $activePage = 'home';
+
+$topics = [];
+$topicIcons = ['∑', 'Aa', 'EN', 'φ'];
+
+try {
+    $db = database();
+    $topics = findSubjects($db);
+} catch (RuntimeException $exception) {
+    $topics = [];
+}
 require __DIR__ . '/../app/views/header.php';
 ?>
 <section class="hero">
@@ -13,12 +25,19 @@ require __DIR__ . '/../app/views/header.php';
             <a class="button" href="tutors.php">Rasti korepetitorių <span aria-hidden="true">→</span></a>
         </div>
         <div class="hero-panel">
-            <p class="eyebrow">Mokymosi kryptys</p>
-            <h2>Ką norėtum išmokti?</h2>
-            <div class="topic"><span class="topic-icon" aria-hidden="true">∑</span><span>Matematika</span></div>
-            <div class="topic"><span class="topic-icon" aria-hidden="true">Aa</span><span>Lietuvių kalba</span></div>
-            <div class="topic"><span class="topic-icon" aria-hidden="true">EN</span><span>Anglų kalba</span></div>
-            <div class="topic"><span class="topic-icon" aria-hidden="true">φ</span><span>Fizika</span></div>
+    <p class="eyebrow">Mokymosi kryptys</p>
+    <h2>Ką norėtum išmokti?</h2>
+    <?php if ($topics): ?>
+        <?php foreach ($topics as $i => $topic): ?>
+        <a class="topic topic-link" href="tutors.php?subject=<?= (int)$topic['id'] ?>">
+            <span class="topic-icon" aria-hidden="true"><?= $topicIcons[$i % count($topicIcons)] ?></span>
+            <span><?= e($topic['name']) ?></span>
+        </a>
+        <?php endforeach; ?>
+    <?php else: ?>
+        <p class="muted">Mokymosi kryptys dabar yra nepasiekiamos. Priežastys gali būti tos, kad DB neveikia arba DB nėra apibrėžta tokių reikšmių.  </p>
+    <?php endif; ?>
+</div>
         </div>
     </div>
 </section>
