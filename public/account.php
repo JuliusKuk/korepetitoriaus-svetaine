@@ -42,7 +42,7 @@ require __DIR__ . '/../app/views/header.php';
         </p>
 
         <?php if ($user['role'] === 'tutor'): ?>
-
+            <a class="button" href="lessons.php">Valdyti pamokas</a>
             <h2>Korepetitoriaus paskyra</h2>
             <p>Čia vėliau galėsite valdyti pamokas
                ir rezervacijas.</p>

@@ -1,4 +1,4 @@
-:root {
+﻿:root {
     --ink: #20243b;
     --muted: #535a70;
     --primary: #5145b9;
@@ -124,4 +124,27 @@ input, select { width: 100%; padding: 10px; font: inherit; border: 1px solid #ae
     .logout-button:hover {
         color: var(--primary);
         text-decoration: underline;
+    }
+
+/* Pamokų valdymas */
+
+.lesson-form {
+    max-width: 550px;
+    margin-bottom: 30px;
+}
+
+.lesson-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.button.danger {
+    background: #dc2626;
+    border-color: #dc2626;
+}
+
+    .button.danger:hover {
+        background: #b91c1c;
+        border-color: #b91c1c;
     }
