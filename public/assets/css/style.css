@@ -148,3 +148,24 @@ input, select { width: 100%; padding: 10px; font: inherit; border: 1px solid #ae
         background: #b91c1c;
         border-color: #b91c1c;
     }
+
+/* Korepetitoriaus skydelis */
+
+textarea {
+    width: 100%;
+    padding: 10px;
+    font: inherit;
+    border: 1px solid #aeb5c8;
+    border-radius: 8px;
+    background: var(--white);
+    color: var(--ink);
+    resize: vertical;
+}
+
+.subject-remove {
+    margin-top: 12px;
+}
+
+    .subject-remove .button {
+        width: 100%;
+    }

@@ -43,9 +43,9 @@ require __DIR__ . '/../app/views/header.php';
 
         <?php if ($user['role'] === 'tutor'): ?>
             <a class="button" href="lessons.php">Valdyti pamokas</a>
+            <a class="button" href="tutor_dashboard.php">Korepetitoriaus skydelis</a>
             <h2>Korepetitoriaus paskyra</h2>
-            <p>Čia vėliau galėsite valdyti pamokas
-               ir rezervacijas.</p>
+            <p>Čia vėliau galėsite valdyti pamokas ir rezervacijas.</p>
 
         <?php else: ?>
 
@@ -55,6 +55,9 @@ require __DIR__ . '/../app/views/header.php';
 
             <a class="button" href="tutors.php">
                 Rasti korepetitorių
+            </a>
+            <a class="button" href="bookings.php">
+            Mano rezervacijos
             </a>
 
         <?php endif; ?>
