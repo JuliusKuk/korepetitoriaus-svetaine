@@ -47,10 +47,10 @@ require __DIR__ . '/../app/views/header.php';
     <div class="card-grid">
         <article class="card"><span class="step">01</span><h3>Pasirink dalyką</h3><p>Filtruok korepetitorius pagal dalyką, klasę ir pamokos kainą.</p></article>
         <article class="card"><span class="step">02</span><h3>Susipažink</h3><p>Peržiūrėk korepetitoriaus profilį, mokomus dalykus ir patirtį.</p></article>
-        <article class="card"><span class="step">03</span><h3>Planuok pamokas</h3><p>Vėliau čia galėsi rezervuoti pamoką ir valdyti savo tvarkaraštį.</p><span class="tag">Planuojama funkcija</span></article>
+        <article class="card"><span class="step">03</span><h3>Planuok pamokas</h3><p>Rezervuok pamoką ir valdyk savo tvarkaraštį.</p></article>
     </div>
 </section>
 <section class="container section compact">
-    <div class="callout"><div><h2>Pradėk nuo paieškos</h2><p>Peržiūrėk demonstracinį korepetitorių katalogą.</p></div><a class="button secondary" href="tutors.php">Peržiūrėti katalogą</a></div>
+    <div class="callout"><div><h2>Pradėk nuo paieškos</h2><p>Peržiūrėk korepetitorių katalogą.</p></div><a class="button secondary" href="tutors.php">Peržiūrėti katalogą</a></div>
 </section>
 <?php require __DIR__ . '/../app/views/footer.php'; ?>
