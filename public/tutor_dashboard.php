@@ -245,6 +245,7 @@ require __DIR__ . '/../app/views/header.php';
 
         <p class="section-heading">
             <a class="button" href="lessons.php">Valdyti pamokas</a>
+            <a class="button" href="tutor_report.php">Pamokų ataskaita</a>
         </p>
 
         <!-- Profilio redagavimas -->

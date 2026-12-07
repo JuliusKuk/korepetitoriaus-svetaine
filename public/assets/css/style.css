@@ -169,3 +169,80 @@ textarea {
     .subject-remove .button {
         width: 100%;
     }
+
+/* Pamokų ataskaita */
+
+.report-controls {
+    display: flex;
+    align-items: end;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin: 24px 0;
+}
+
+.report-summary {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin: 24px 0;
+}
+
+.report-stat {
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    padding: 24px;
+}
+
+.report-table-wrapper {
+    overflow-x: auto;
+}
+
+.report-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    margin-bottom: 24px;
+}
+
+    .report-table th,
+    .report-table td {
+        padding: 14px;
+        border: 1px solid #ddd;
+        text-align: left;
+    }
+
+    .report-table th {
+        background: #f0eef9;
+    }
+
+@media print {
+    header,
+    footer,
+    nav,
+    .report-controls,
+    .report-back {
+        display: none !important;
+    }
+
+    body {
+        background: white !important;
+        color: black !important;
+    }
+
+    .report-page {
+        width: 100%;
+        max-width: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    .report-table-wrapper {
+        overflow: visible;
+    }
+
+    .report-table tr,
+    .report-stat {
+        break-inside: avoid;
+    }
+}
