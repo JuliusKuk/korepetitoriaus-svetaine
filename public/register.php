@@ -19,8 +19,11 @@ unset($_SESSION['registration_success']);
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
-    $name = trim((string) ($_POST['name'] ?? ''));
-    $email = trim((string) ($_POST['email'] ?? ''));
+    $name = $_POST['name'] ?? '';
+    $name = is_string($name) ? trim($name) : '';
+
+    $email = $_POST['email'] ?? '';
+    $email = is_string($email) ? trim($email) : '';
     $password = $_POST['password'] ?? '';
     $confirm = $_POST['confirm_password'] ?? '';
     $role = $_POST['role'] ?? '';

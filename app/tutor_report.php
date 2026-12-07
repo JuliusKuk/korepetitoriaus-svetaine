@@ -4,7 +4,9 @@ require_once __DIR__ . '/database.php';
 
 function getTutorMonthlyReport(int $tutorId, string $month): array
 {
-    $start = new DateTimeImmutable($month . '-01');
+    $start = new DateTimeImmutable(
+    $month . '-01',
+    new DateTimeZone('Europe/Vilnius'));
     $end = $start->modify('+1 month');
 
     $sql = "

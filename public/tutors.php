@@ -12,6 +12,39 @@ $unavailable = false;
 $subjectInput = queryText('subject');
 $gradeInput = queryText('grade');
 $priceInput = queryText('max_price');
+$sortOptions = [
+    'name' => 'Pagal vardą',
+    'price_asc' => 'Mažiausia kaina',
+    'price_desc' => 'Didžiausia kaina',
+    'experience' => 'Didžiausia patirtis'
+];
+
+$savedSort = $_COOKIE['tutor_sort'] ?? '';
+
+$sort = is_string($savedSort) && isset($sortOptions[$savedSort])
+    ? $savedSort : 'name';
+
+if (array_key_exists('sort', $_GET)) {
+
+    $requestedSort = $_GET['sort'];
+
+    if (is_string($requestedSort) && isset($sortOptions[$requestedSort])) {
+
+        $sort = $requestedSort;
+
+        setcookie('tutor_sort', $sort, [
+            'expires' => time() + 30 * 24 * 60 * 60,
+            'path' => '/',
+            'secure' => !empty($_SERVER['HTTPS'])
+                && $_SERVER['HTTPS'] !== 'off',
+            'httponly' => true,
+            'samesite' => 'Lax'
+        ]);
+
+    } else {
+        $errors[] = 'Pasirinkite tinkamą rikiavimo būdą.';
+    }
+}
 $subjectId = $subjectInput === '' ? null : filter_var($subjectInput, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
 $grade = $gradeInput === '' ? null : filter_var($gradeInput, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1, 'max_range' => 12]]);
 $maxPrice = $priceInput === '' ? null : filter_var($priceInput, FILTER_VALIDATE_FLOAT);
@@ -25,7 +58,7 @@ try {
     if (is_int($subjectId) && !in_array($subjectId, array_map('intval', array_column($subjects, 'id')), true)) {
         $errors[] = 'Pasirinktas dalykas nerastas.';
     }
-    if (!$errors) $offers = findTutorOffers($db, $subjectId, $grade, $maxPrice);
+    if (!$errors) $offers = findTutorOffers($db, $subjectId, $grade, $maxPrice, $sort);
 } catch (RuntimeException $exception) {
     $unavailable = true;
     http_response_code(503);
@@ -47,9 +80,18 @@ require __DIR__ . '/../app/views/header.php';
             <div><label for="subject">Dalykas</label><select id="subject" name="subject"><option value="">Visi dalykai</option><?php foreach ($subjects as $s): ?><option value="<?= (int)$s['id'] ?>"<?= (int)$s['id'] === $subjectId ? ' selected' : '' ?>><?= e($s['name']) ?></option><?php endforeach; ?></select></div>
             <div><label for="grade">Klasė</label><select id="grade" name="grade"><option value="">Visos klasės</option><?php for ($i=1; $i<=12; $i++): ?><option value="<?= $i ?>"<?= $i === $grade ? ' selected' : '' ?>><?= $i ?> klasė</option><?php endfor; ?></select></div>
             <div><label for="max_price">Kaina iki (€)</label><input id="max_price" name="max_price" type="number" min="0" max="1000" step="0.01" value="<?= e($priceInput) ?>" placeholder="25"></div>
+            <div>
+                <label for="sort">Rikiavimas</label>
+                <select id="sort" name="sort">
+                    <?php foreach ($sortOptions as $value => $label): ?>
+                        <option value="<?= e($value) ?>"<?= $sort === $value ? ' selected' : '' ?>><?= e($label) ?></option>
+                    <?php endforeach; ?>
+                </select>
+            </div>
             <button class="button" type="submit">Filtruoti</button>
             <a class="clear-link" href="tutors.php">Išvalyti</a>
         </form>
+        <p class="muted">Pasirinktas rikiavimas įsimenamas slapuke 30 dienų.</p>
         <?php if (!$errors): ?>
         <p class="muted">Rasta pasiūlymų: <?= count($offers) ?></p>
         <?php if (!$offers): ?><div class="notice">Pagal pasirinktus filtrus pasiūlymų nerasta.</div><?php endif; ?>

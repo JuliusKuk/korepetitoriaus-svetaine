@@ -47,7 +47,7 @@ require __DIR__ . '/../app/views/header.php';
     <div class="card-grid">
         <article class="card"><span class="step">01</span><h3>Pasirink dalyką</h3><p>Filtruok korepetitorius pagal dalyką, klasę ir pamokos kainą.</p></article>
         <article class="card"><span class="step">02</span><h3>Susipažink</h3><p>Peržiūrėk korepetitoriaus profilį, mokomus dalykus ir patirtį.</p></article>
-        <article class="card"><span class="step">03</span><h3>Planuok pamokas</h3><p>Rezervuok pamoką ir valdyk savo tvarkaraštį.</p></article>
+        <article class="card"><span class="step">03</span><h3>Planuok pamokas</h3><p>Prisijunk, rezervuok laisvą pamoką ir peržiūrėk savo rezervacijas.</p></article>
     </div>
 </section>
 <section class="container section compact">

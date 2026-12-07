@@ -5,7 +5,7 @@ function findSubjects(PDO $db): array
     return $db->query('SELECT id, name FROM subjects ORDER BY name')->fetchAll();
 }
 
-function findTutorOffers(PDO $db, ?int $subjectId, ?int $grade, ?float $maxPrice): array
+function findTutorOffers(PDO $db, ?int $subjectId, ?int $grade, ?float $maxPrice, string $sort = 'name'): array
 {
     $sql = 'SELECT u.id AS tutor_id, u.name AS tutor_name, p.experience_years,
                    s.name AS subject_name, ts.price, ts.min_grade, ts.max_grade
@@ -29,7 +29,14 @@ function findTutorOffers(PDO $db, ?int $subjectId, ?int $grade, ?float $maxPrice
         $sql .= ' AND ts.price <= :max_price';
         $params['max_price'] = $maxPrice;
     }
-    $sql .= ' ORDER BY u.name, s.name';
+    $orderBy = [
+    'name' => 'u.name, s.name',
+    'price_asc' => 'ts.price ASC, u.name, s.name',
+    'price_desc' => 'ts.price DESC, u.name, s.name',
+    'experience' => 'p.experience_years DESC, u.name, s.name'
+];
+
+$sql .= ' ORDER BY ' . ($orderBy[$sort] ?? $orderBy['name']);
     $stmt = $db->prepare($sql);
     $stmt->execute($params);
     return $stmt->fetchAll();

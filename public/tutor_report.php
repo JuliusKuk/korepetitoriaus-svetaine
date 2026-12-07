@@ -5,17 +5,28 @@ require_once __DIR__ . '/../app/helpers.php';
 require_once __DIR__ . '/../app/tutor_report.php';
 
 requireRole('tutor');
+header('Cache-Control: no-store');
 
 $user = currentUser();
 
-$currentMonth = date('Y-m');
+$timezone = new DateTimeZone('Europe/Vilnius');
+$currentMonth = (new DateTimeImmutable('now', $timezone))->format('Y-m');
 $month = queryText('month');
 
 if (!preg_match('/^[1-9]\d{3}-(0[1-9]|1[0-2])$/D', $month)) {
     $month = $currentMonth;
 }
 
-$lessons = getTutorMonthlyReport((int) $user['id'], $month);
+$lessons = [];
+$unavailable = false;
+
+try {
+    $lessons = getTutorMonthlyReport((int) $user['id'], $month);
+} catch (Throwable $exception) {
+    error_log('Pamokų ataskaitos duomenų nuskaitymas nepavyko.');
+    http_response_code(503);
+    $unavailable = true;
+}
 
 $totalLessons = count($lessons);
 $totalValue = array_sum(array_column($lessons, 'price'));
@@ -27,7 +38,7 @@ require __DIR__ . '/../app/views/header.php';
 
 ?>
 
-<section class="container report-page">
+<section class="container section report-page">
 
     <h1>Pamokų ataskaita</h1>
 
@@ -56,6 +67,11 @@ require __DIR__ . '/../app/views/header.php';
     <p>Korepetitorius: <?= e($user['name']) ?></p>
     <p>Ataskaitos laikotarpis: <?= e($month) ?></p>
 
+    <?php if ($unavailable): ?>
+        <div class="notice" role="alert">
+            Ataskaita laikinai nepasiekiama.
+        </div>
+    <?php else: ?>
     <div class="report-summary">
 
         <div class="report-stat">
@@ -115,6 +131,7 @@ require __DIR__ . '/../app/views/header.php';
             </table>
         </div>
 
+    <?php endif; ?>
     <?php endif; ?>
 
     <a class="report-back" href="tutor_dashboard.php">

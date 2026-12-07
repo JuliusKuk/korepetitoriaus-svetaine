@@ -154,7 +154,7 @@ require __DIR__ . '/../app/views/header.php';
 
                 <?php if ($booking['status'] === 'booked' && $booking['starts_at'] > $now): ?>
 
-                    <form method="POST" action="bookings.php">
+                    <form method="POST" action="bookings.php" onsubmit="return confirm('Ar tikrai norite atšaukti rezervaciją?');">
                         <input type="hidden" name="csrf_token" value="<?= e(csrfToken()) ?>">
                         <input type="hidden" name="action" value="cancel">
                         <input type="hidden" name="lesson_id" value="<?= (int) $booking['id'] ?>">

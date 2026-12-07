@@ -28,7 +28,7 @@
 body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: var(--background); color: var(--ink); }
 main { flex: 1; }
 a { color: var(--primary); }
-a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #9b65e5; outline-offset: 3px; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid #9b65e5; outline-offset: 3px; }
 .container { width: min(1100px, calc(100% - 40px)); margin-inline: auto; }
 .site-header { background: var(--white); border-bottom: 1px solid var(--line); }
 .header-inner, .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; padding-block: 18px; }
@@ -262,4 +262,31 @@ textarea {
     .report-stat {
         break-inside: avoid;
     }
+}
+
+
+/* Ataskaitos prisitaikantis dizainas */
+
+@media (max-width: 520px) {
+    .report-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .report-controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+        .report-controls form {
+            width: 100%;
+        }
+}
+
+.report-controls form .button {
+    margin-top: 8px;
+}
+
+.button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
 }

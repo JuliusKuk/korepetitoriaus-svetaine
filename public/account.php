@@ -45,13 +45,12 @@ require __DIR__ . '/../app/views/header.php';
             <a class="button" href="lessons.php">Valdyti pamokas</a>
             <a class="button" href="tutor_dashboard.php">Korepetitoriaus skydelis</a>
             <h2>Korepetitoriaus paskyra</h2>
-            <p>Čia vėliau galėsite valdyti pamokas ir rezervacijas.</p>
+            <p>Čia galite valdyti pamokas, rezervacijas ir savo profilį.</p>
 
         <?php else: ?>
 
             <h2>Mokinio paskyra</h2>
-            <p>Čia vėliau galėsite peržiūrėti
-               rezervuotas pamokas.</p>
+            <p>Čia galite peržiūrėti ir atšaukti būsimas rezervacijas.</p>
 
             <a class="button" href="tutors.php">
                 Rasti korepetitorių
