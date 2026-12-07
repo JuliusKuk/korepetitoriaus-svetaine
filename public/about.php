@@ -15,8 +15,8 @@ require __DIR__ . '/../app/views/header.php';
     <p>Mokiniai gali ieškoti korepetitorių, rezervuoti pamokas ir valdyti savo rezervacijas. Korepetitoriai gali valdyti savo profilį, mokomuosius dalykus, pamokų tvarkaraštį ir peržiūrėti mėnesines ataskaitas.</p>
 
     <h2>Komanda</h2>
-    <p>Julius Kukenys ir Agneta Kurbatova</p>
-    <p>Kontaktai: julius.kukenys@knf.stud.vu.lt ir agneta.kurbatova@knf.stud.vu.lt?</p>
+    <p>Julius Kukenys ir Agnietė Kurbatova</p>
+    <p>Kontaktai: julius.kukenys@knf.stud.vu.lt ir agniete.kurbatova@knf.stud.vu.lt</p>
     <p>2026 m.</p>
 </div>
 </section>
